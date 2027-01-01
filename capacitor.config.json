@@ -1,0 +1,6 @@
+{
+  "appId": "com.finlock.app",
+  "appName": "FinLock",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
