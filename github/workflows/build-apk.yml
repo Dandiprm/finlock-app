@@ -1,14 +1,13 @@
-name: Build FinLock APK
+name: Build FinLock Android APK
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ main ]
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -16,7 +15,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: 20
 
       - name: Setup Java 17
         uses: actions/setup-java@v4
@@ -24,19 +23,44 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install dependencies & Add Android
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Capacitor & buat proyek Android
         run: |
           npm install
-          npx cap add android
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
           npx cap sync android
 
-      - name: Build Debug APK
+      - name: Pasang Lockdown Nyata (Native Kotlin)
+        run: |
+          mkdir -p android/app/src/main/java/com/finlock/app
+          mkdir -p android/app/src/main/res/xml
+          cp native/FinLockAccessibilityService.kt android/app/src/main/java/com/finlock/app/
+          cp native/FinLockBlockerPlugin.kt android/app/src/main/java/com/finlock/app/
+          cp native/accessibility_service_config.xml android/app/src/main/res/xml/
+
+          # Daftarkan FinLockAccessibilityService di AndroidManifest.xml
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          if ! grep -q "FinLockAccessibilityService" "$MANIFEST"; then
+            sed -i 's|</application>|    <service android:name=".FinLockAccessibilityService" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" android:exported="true"><intent-filter><action android:name="android.accessibilityservice.AccessibilityService" /></intent-filter><meta-data android:name="android.accessibilityservice" android:resource="@xml/accessibility_service_config" /></service>\n    </application>|' "$MANIFEST"
+          fi
+
+          # Daftarkan Plugin FinLockBlocker di MainActivity.java
+          MAIN_ACT=$(find android/app/src/main/java -name "MainActivity.java" | head -n 1)
+          if [ -n "$MAIN_ACT" ] && ! grep -q "FinLockBlockerPlugin" "$MAIN_ACT"; then
+            sed -i 's|super.onCreate(savedInstanceState);|registerPlugin(FinLockBlockerPlugin.class);\n        super.onCreate(savedInstanceState);|' "$MAIN_ACT"
+          fi
+
+      - name: Build file APK
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Upload APK
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: FinLock-APK
