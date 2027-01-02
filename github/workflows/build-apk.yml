@@ -42,17 +42,35 @@ jobs:
           cp native/FinLockBlockerPlugin.kt android/app/src/main/java/com/finlock/app/
           cp native/accessibility_service_config.xml android/app/src/main/res/xml/
 
+          # Pastikan plugin Kotlin aktif di build.gradle
+          if ! grep -q "kotlin-android" android/app/build.gradle; then
+            sed -i "s|apply plugin: 'com.android.application'|apply plugin: 'com.android.application'\napply plugin: 'kotlin-android'|" android/app/build.gradle
+          fi
+          if ! grep -q "kotlin-gradle-plugin" android/build.gradle; then
+            sed -i "s|classpath 'com.android.tools.build:gradle:|classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.22'\n        classpath 'com.android.tools.build:gradle:|" android/build.gradle
+          fi
+
           # Daftarkan FinLockAccessibilityService di AndroidManifest.xml
           MANIFEST="android/app/src/main/AndroidManifest.xml"
           if ! grep -q "FinLockAccessibilityService" "$MANIFEST"; then
             sed -i 's|</application>|    <service android:name=".FinLockAccessibilityService" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" android:exported="true"><intent-filter><action android:name="android.accessibilityservice.AccessibilityService" /></intent-filter><meta-data android:name="android.accessibilityservice" android:resource="@xml/accessibility_service_config" /></service>\n    </application>|' "$MANIFEST"
           fi
 
-          # Daftarkan Plugin FinLockBlocker di MainActivity.java
-          MAIN_ACT=$(find android/app/src/main/java -name "MainActivity.java" | head -n 1)
-          if [ -n "$MAIN_ACT" ] && ! grep -q "FinLockBlockerPlugin" "$MAIN_ACT"; then
-            sed -i 's|super.onCreate(savedInstanceState);|registerPlugin(FinLockBlockerPlugin.class);\n        super.onCreate(savedInstanceState);|' "$MAIN_ACT"
-          fi
+          # Tulis ulang MainActivity.java agar FinLockBlockerPlugin pasti terdaftar
+          cat << 'EOF' > android/app/src/main/java/com/finlock/app/MainActivity.java
+          package com.finlock.app;
+
+          import android.os.Bundle;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  registerPlugin(FinLockBlockerPlugin.class);
+                  super.onCreate(savedInstanceState);
+              }
+          }
+          EOF
 
       - name: Build file APK
         run: |
