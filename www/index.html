@@ -2,31 +2,68 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#2563eb" />
     <title>FinLock - Asisten Keuangan</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <style>
-        body { font-family: 'Inter', sans-serif; }
+        html, body {
+            font-family: 'Inter', sans-serif;
+            height: 100%;
+            min-height: 100dvh;
+            margin: 0;
+            padding: 0;
+            background-color: #f8fafc;
+            overscroll-behavior: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        header {
+            padding-top: max(0.875rem, env(safe-area-inset-top));
+        }
+        nav {
+            padding-bottom: max(0.375rem, env(safe-area-inset-bottom));
+        }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         @keyframes pulseSlow { 0%,100% { transform: scale(1); } 50% { transform: scale(1.03); } }
         .animate-pulse-slow { animation: pulseSlow 2s infinite ease-in-out; }
     </style>
 </head>
-<body class="bg-slate-200 min-h-screen flex items-center justify-center p-0 sm:p-4">
+<body class="bg-slate-200 min-h-[100dvh] flex items-center justify-center p-0 sm:p-4">
 
-    <!-- App Frame (Mobile-First) -->
-    <div class="relative w-full max-w-md h-screen sm:h-[90vh] sm:max-h-[860px] bg-slate-50 sm:rounded-[2rem] shadow-2xl overflow-hidden flex flex-col border border-slate-300/70">
+    <!-- Internal Splash Screen FinLock (~800ms) -->
+    <div id="finlock-splash" class="fixed inset-0 z-[9999] bg-gradient-to-br from-blue-900 via-blue-600 to-indigo-700 flex flex-col items-center justify-center text-white transition-opacity duration-500">
+        <div class="w-20 h-20 rounded-3xl bg-slate-900/60 border border-sky-400/30 flex items-center justify-center shadow-2xl p-3 mb-4 animate-pulse-slow">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                <defs>
+                    <linearGradient id="splashFinlockGrad" x1="12" y1="6" x2="52" y2="58" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#38bdf8" />
+                        <stop offset="100%" stop-color="#3b82f6" />
+                    </linearGradient>
+                </defs>
+                <path d="M21 26V18C21 11.9249 25.9249 7 32 7C38.0751 7 43 11.9249 43 18V26" stroke="url(#splashFinlockGrad)" stroke-width="5" stroke-linecap="round" />
+                <path d="M16 26H48C50.2091 26 52 27.7909 52 30V51C52 54.3137 49.3137 57 46 57H18C14.6863 57 12 54.3137 12 51V30C12 27.7909 13.7909 26 16 26Z" stroke="url(#splashFinlockGrad)" stroke-width="4.5" stroke-linejoin="round" />
+                <path d="M21 35H34M21 35V50M21 42.5H30" stroke="url(#splashFinlockGrad)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+                <rect x="33" y="45" width="4" height="6" rx="1.5" fill="url(#splashFinlockGrad)" />
+                <rect x="39" y="40" width="4" height="11" rx="1.5" fill="url(#splashFinlockGrad)" />
+                <rect x="45" y="34" width="4" height="17" rx="1.5" fill="url(#splashFinlockGrad)" />
+            </svg>
+        </div>
+        <h1 class="text-2xl font-extrabold tracking-tight">FinLock</h1>
+        <p class="text-xs text-blue-100 mt-1 font-medium">Kendali &amp; Disiplin Keuangan</p>
+    </div>
+
+    <!-- App Frame (Mobile-First Full Screen) -->
+    <div class="relative w-full max-w-md h-[100dvh] sm:h-[90vh] sm:max-h-[860px] bg-slate-50 sm:rounded-[2rem] shadow-2xl overflow-hidden flex flex-col border-0 sm:border sm:border-slate-300/70">
 
         <!-- ================= HEADER ================= -->
-        <header class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white px-4 pt-3.5 pb-3 shrink-0 shadow-md z-20">
+        <header class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white px-4 pb-3 shrink-0 shadow-md z-20">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
                     <div class="w-10 h-10 rounded-2xl bg-slate-900/90 border border-sky-400/30 flex items-center justify-center shadow-inner shrink-0 p-1.5">
-                        <!-- Logo FinLock: Gembok + Huruf F + Grafik Naik -->
                         <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
                             <defs>
                                 <linearGradient id="finlockGrad" x1="12" y1="6" x2="52" y2="58" gradientUnits="userSpaceOnUse">
@@ -34,12 +71,9 @@
                                     <stop offset="100%" stop-color="#3b82f6" />
                                 </linearGradient>
                             </defs>
-                            <!-- Gagang gembok -->
                             <path d="M21 26V18C21 11.9249 25.9249 7 32 7C38.0751 7 43 11.9249 43 18V26" stroke="url(#finlockGrad)" stroke-width="5" stroke-linecap="round" />
-                            <!-- Bingkai gembok + Huruf F -->
                             <path d="M16 26H48C50.2091 26 52 27.7909 52 30V51C52 54.3137 49.3137 57 46 57H18C14.6863 57 12 54.3137 12 51V30C12 27.7909 13.7909 26 16 26Z" stroke="url(#finlockGrad)" stroke-width="4.5" stroke-linejoin="round" />
                             <path d="M21 35H34M21 35V50M21 42.5H30" stroke="url(#finlockGrad)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
-                            <!-- Batang grafik naik -->
                             <rect x="33" y="45" width="4" height="6" rx="1.5" fill="url(#finlockGrad)" />
                             <rect x="39" y="40" width="4" height="11" rx="1.5" fill="url(#finlockGrad)" />
                             <rect x="45" y="34" width="4" height="17" rx="1.5" fill="url(#finlockGrad)" />
@@ -78,7 +112,6 @@
 
             <!-- ================= TAB 1: BERANDA ================= -->
             <section id="tab-beranda" class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-4 pb-24">
-                <!-- Kartu Saldo -->
                 <div class="bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-900 text-white rounded-3xl p-5 shadow-lg space-y-4">
                     <div>
                         <p class="text-[11px] text-blue-200 font-medium">Sisa Saldo (<span id="saldo-period-text">Jan 2027</span>)</p>
@@ -250,7 +283,6 @@
                 </div>
                 <div id="pos-list-container" class="space-y-3"></div>
 
-                <!-- Target Tabungan (Impian) -->
                 <div class="pt-3 border-t border-slate-200 space-y-3">
                     <div class="flex items-center justify-between">
                         <h2 class="text-sm font-extrabold text-slate-800 flex items-center gap-1.5">
@@ -278,7 +310,6 @@
 
                 <div id="chat-messages" class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-3 bg-slate-100/70"></div>
 
-                <!-- Quick Chips -->
                 <div class="px-3 py-2 bg-slate-100/90 border-t border-slate-200/70 flex gap-1.5 overflow-x-auto no-scrollbar shrink-0">
                     <button type="button" data-chip="Nasi padang 20rb" class="chip-btn shrink-0 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-[11px] font-semibold text-slate-700 hover:bg-blue-50 transition active:scale-95">🍛 Nasi padang 20rb</button>
                     <button type="button" data-chip="Es kopi 15k" class="chip-btn shrink-0 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-[11px] font-semibold text-slate-700 hover:bg-blue-50 transition active:scale-95">☕ Es kopi 15k</button>
@@ -289,7 +320,6 @@
                     <button type="button" data-chip="Gaji 4jt" class="chip-btn shrink-0 px-3 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-[11px] font-semibold text-sky-700 hover:bg-sky-100 transition active:scale-95">💰 Gaji 4jt</button>
                 </div>
 
-                <!-- Form Input Chat -->
                 <form id="chat-form" class="p-2.5 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0">
                     <input id="chat-input" type="text" placeholder="Ketik: nasi padang 20rb / aman gak?" class="flex-1 px-4 py-2.5 rounded-2xl bg-slate-100 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-blue-500" />
                     <button type="submit" class="w-10 h-10 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center shadow transition active:scale-95 shrink-0">
@@ -319,6 +349,17 @@
                         <i class="fa-solid fa-sliders text-blue-600"></i> Pengaturan Keuangan
                     </h2>
                     <div>
+                        <label class="text-[11px] font-bold text-slate-600">Nama Kamu (Username)</label>
+                        <input id="setting-username" type="text" placeholder="Contoh: Dandi / Budi" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-100 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                        <p class="text-[10px] text-slate-400 mt-1">Akan dipakai untuk sapaan di header, asisten chat, dan laporan CSV.</p>
+                    </div>
+                    <label class="flex items-center justify-between p-2.5 rounded-xl bg-blue-50/70 border border-blue-100 cursor-pointer">
+                        <span class="text-[11px] font-bold text-slate-700 flex items-center gap-2">
+                            <i class="fa-solid fa-volume-high text-blue-600"></i> Suara Efek Aplikasi (Sound FX)
+                        </span>
+                        <input id="setting-sound-enabled" type="checkbox" class="w-4 h-4 accent-blue-600 rounded" checked />
+                    </label>
+                    <div>
                         <label class="text-[11px] font-bold text-slate-600">Gaji / Pemasukan Estimasi Cadangan (Rp)</label>
                         <input id="setting-salary" type="number" min="0" step="100000" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-100 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-500" />
                         <p class="text-[10px] text-slate-400 mt-1">Karena gaji tidak tetap, Pos Gaji otomatis memakai <strong>pemasukan aktual</strong> bulan berjalan. Nilai ini hanya cadangan jika belum ada pemasukan tercatat di bulan tersebut.</p>
@@ -342,7 +383,10 @@
                             <label class="text-[10px] font-bold text-slate-500">Durasi Hukuman Saat Budget Jebol</label>
                             <select id="setting-lock-duration" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-100 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-500">
                                 <option value="midnight">Sampai Besok (00:00 WIB)</option>
+                                <option value="0.25">15 Menit</option>
+                                <option value="0.5">30 Menit</option>
                                 <option value="1">1 Jam</option>
+                                <option value="2">2 Jam</option>
                                 <option value="3">3 Jam</option>
                                 <option value="6">6 Jam</option>
                                 <option value="12">12 Jam</option>
@@ -352,6 +396,9 @@
                             <label class="text-[10px] font-bold text-slate-500 block mb-1.5">Pilih Aplikasi yang Dikunci</label>
                             <div id="setting-locked-apps-list" class="grid grid-cols-2 gap-2"></div>
                         </div>
+                        <button id="btn-open-accessibility" type="button" class="w-full py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-[10px] font-extrabold hover:bg-rose-100 transition active:scale-95">
+                            <i class="fa-solid fa-shield-halved mr-1"></i> Aktifkan Izin Blokir Sosmed (Android)
+                        </button>
                     </div>
                     <button id="btn-save-settings" type="button" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow transition active:scale-95">
                         <i class="fa-solid fa-floppy-disk mr-1"></i> Simpan Pengaturan
@@ -396,7 +443,7 @@
         </main>
 
         <!-- ================= BOTTOM NAV (5 TABS) ================= -->
-        <nav class="absolute bottom-0 inset-x-0 bg-white border-t border-slate-200 px-2 py-1.5 grid grid-cols-5 z-30">
+        <nav class="absolute bottom-0 inset-x-0 bg-white border-t border-slate-200 px-2 pt-1.5 grid grid-cols-5 z-30">
             <button type="button" data-tab="beranda" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-blue-600 font-bold transition">
                 <i class="fa-solid fa-house text-sm"></i>
                 <span class="text-[9px] mt-0.5">Beranda</span>
@@ -427,12 +474,19 @@
                 <i class="fa-solid fa-lock"></i>
             </div>
             <h2 class="text-2xl font-extrabold tracking-tight">BUDGET JEBOL!</h2>
-            <p class="text-xs text-rose-100 mt-2 max-w-xs">Pengeluaran harianmu melewati batas disiplin. Simulasi akses aplikasi hiburan berikut dikunci sementara:</p>
+            <p class="text-xs text-rose-100 mt-2 max-w-xs">Pengeluaran harianmu melewati batas disiplin. Akses aplikasi hiburan berikut dikunci sementara oleh sistem:</p>
             <div id="lockdown-apps-grid" class="grid grid-cols-3 gap-3 my-5 w-full max-w-xs"></div>
             <p id="lock-countdown" class="text-sm font-extrabold bg-black/30 px-4 py-1.5 rounded-full mb-5">Terbuka dalam 23:59:59</p>
-            <button id="btn-dismiss-lockdown" type="button" class="px-6 py-2.5 rounded-2xl bg-white text-rose-700 text-xs font-extrabold shadow-lg hover:bg-rose-50 transition active:scale-95">
-                Saya Mengerti (Kembali ke Aplikasi)
-            </button>
+            <div class="w-full max-w-xs space-y-2.5">
+                <textarea id="lock-reason-input" rows="2" placeholder="Ketik alasan kenapa budget jebol / keadaan darurat (min. 10 huruf, darurat min. 20 huruf)..." class="w-full px-3.5 py-2.5 rounded-2xl bg-white/15 border border-white/25 text-white placeholder-rose-200/80 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-white/60 resize-none"></textarea>
+                <button id="btn-dismiss-lockdown" type="button" disabled class="w-full px-6 py-2.5 rounded-2xl bg-white/30 text-white/70 text-xs font-extrabold shadow-lg transition cursor-not-allowed">
+                    Tunggu 10 detik...
+                </button>
+                <button id="btn-emergency-unlock" type="button" class="relative overflow-hidden w-full px-4 py-2 rounded-2xl bg-amber-500/90 hover:bg-amber-400 text-slate-950 text-[11px] font-extrabold shadow transition select-none">
+                    <span id="emergency-hold-bar" class="absolute inset-y-0 left-0 bg-white/40 transition-all duration-100" style="width: 0%"></span>
+                    <span id="emergency-hold-label" class="relative z-10"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Tahan 5 Detik: Batalkan Darurat</span>
+                </button>
+            </div>
         </div>
 
         <!-- ================= MODAL POS GAJI ================= -->
@@ -550,11 +604,27 @@
                 </div>
             </div>
         </div>
+
+        <!-- ================= MODAL PERINGATAN BATAL LOCKDOWN ================= -->
+        <div id="modal-emergency-warning" class="hidden fixed inset-0 z-[60] bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl text-center space-y-3 border border-amber-200">
+                <div class="w-16 h-16 mx-auto rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-3xl animate-pulse-slow">
+                    ⚠️
+                </div>
+                <h3 class="text-base font-extrabold text-slate-800">Lockdown Dibatalkan!</h3>
+                <p id="emergency-warning-text" class="text-xs text-slate-600 leading-relaxed font-medium">
+                    Lockdown dibatalkan, tapi awas jangan diulangi lagi yaa! 😤⚠️🙏
+                </p>
+                <button id="btn-close-emergency-warning" type="button" class="w-full py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow transition active:scale-95">
+                    Siap, Janji! 🤝
+                </button>
+            </div>
+        </div>
     </div>
 
     <script>
         (function () {
-            const STORAGE_KEY = 'disiplincuan_v5_clean';
+            const STORAGE_KEY = 'finlock_v7_clean';
             const MONTHS_ID = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
             const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
             const EXTRA_COLORS = ['#6366f1', '#10b981', '#0ea5e9', '#f59e0b', '#ec4899', '#8b5cf6', '#14b8a6'];
@@ -567,26 +637,26 @@
             ];
 
             const DEFAULT_GOALS = [
-                { id: 'goal-umroh', name: 'Umroh', icon: '🕋', target: 35000000, saved: 2500000, color: '#6366f1' },
-                { id: 'goal-rumah', name: 'Bangun Rumah', icon: '🏠', target: 150000000, saved: 10000000, color: '#10b981' },
-                { id: 'goal-darurat', name: 'Dana Darurat', icon: '🛡️', target: 15000000, saved: 3000000, color: '#0ea5e9' }
-            ];
-
-            const DEFAULT_BILLS = [
-                { id: 'bill-listrik', name: 'Listrik / Token', amount: 150000, dueDay: 5 },
-                { id: 'bill-kuota', name: 'Internet / Kuota', amount: 100000, dueDay: 15 }
+                { id: 'goal-umroh', name: 'Umroh', icon: '🕋', target: 35000000, saved: 0, color: '#6366f1' },
+                { id: 'goal-rumah', name: 'Bangun Rumah', icon: '🏠', target: 150000000, saved: 0, color: '#10b981' },
+                { id: 'goal-darurat', name: 'Dana Darurat', icon: '🛡️', target: 15000000, saved: 0, color: '#0ea5e9' }
             ];
 
             const AVAILABLE_LOCK_APPS = [
-                { id: 'instagram', name: 'Instagram', icon: 'fa-brands fa-instagram' },
-                { id: 'tiktok', name: 'TikTok', icon: 'fa-brands fa-tiktok' },
-                { id: 'youtube', name: 'YouTube', icon: 'fa-brands fa-youtube' },
-                { id: 'twitter', name: 'X / Twitter', icon: 'fa-brands fa-x-twitter' },
-                { id: 'shopee', name: 'Belanja Online', icon: 'fa-solid fa-bag-shopping' },
-                { id: 'game', name: 'Game Mobile', icon: 'fa-solid fa-gamepad' }
+                { id: 'instagram', name: 'Instagram', icon: 'fa-brands fa-instagram', pkg: 'com.instagram.android' },
+                { id: 'tiktok', name: 'TikTok', icon: 'fa-brands fa-tiktok', pkg: 'com.zhiliaoapp.musically' },
+                { id: 'youtube', name: 'YouTube', icon: 'fa-brands fa-youtube', pkg: 'com.google.android.youtube' },
+                { id: 'twitter', name: 'X / Twitter', icon: 'fa-brands fa-x-twitter', pkg: 'com.twitter.android' },
+                { id: 'shopee', name: 'Belanja Online', icon: 'fa-solid fa-bag-shopping', pkg: 'com.shopee.id' },
+                { id: 'game', name: 'Game Mobile', icon: 'fa-solid fa-gamepad', pkg: 'com.mobile.legends' }
             ];
-            let lockdownUntilTs = null;
 
+            let lockdownUntilTs = null;
+            let lockStrictTimer = null;
+            let lockWaitSeconds = 10;
+            let audioCtx = null;
+
+            // ========== TIME & FORMAT HELPERS ==========
             function getJakartaParts() {
                 const now = new Date();
                 const fmt = new Intl.DateTimeFormat('en-CA', {
@@ -629,42 +699,117 @@
                 return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
             }
 
+            // ========== SOUND FX (WEB AUDIO API) ==========
+            function playSound(type) {
+                try {
+                    if (!state || state.settings?.soundEnabled === false) return;
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    if (!Ctx) return;
+                    if (!audioCtx) audioCtx = new Ctx();
+                    if (audioCtx.state === 'suspended') audioCtx.resume();
+                    const now = audioCtx.currentTime;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    if (type === 'income') {
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(523, now);
+                        osc.frequency.exponentialRampToValueAtTime(784, now + 0.14);
+                        gain.gain.setValueAtTime(0.08, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+                        osc.start(now); osc.stop(now + 0.22);
+                    } else if (type === 'expense') {
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(420, now);
+                        osc.frequency.exponentialRampToValueAtTime(260, now + 0.1);
+                        gain.gain.setValueAtTime(0.07, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+                        osc.start(now); osc.stop(now + 0.12);
+                    } else if (type === 'alert') {
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(240, now);
+                        osc.frequency.setValueAtTime(180, now + 0.12);
+                        gain.gain.setValueAtTime(0.08, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                        osc.start(now); osc.stop(now + 0.35);
+                    } else if (type === 'save') {
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(600, now);
+                        osc.frequency.exponentialRampToValueAtTime(900, now + 0.09);
+                        gain.gain.setValueAtTime(0.05, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+                        osc.start(now); osc.stop(now + 0.12);
+                    } else {
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(500, now);
+                        gain.gain.setValueAtTime(0.025, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+                        osc.start(now); osc.stop(now + 0.05);
+                    }
+                } catch (e) {}
+            }
+
+            // ========== STRICT LOCKDOWN HELPERS ==========
+            function updateStrictDismissButton() {
+                const btn = document.getElementById('btn-dismiss-lockdown');
+                const reasonEl = document.getElementById('lock-reason-input');
+                if (!btn) return;
+                const reasonLen = reasonEl ? reasonEl.value.trim().length : 0;
+                if (lockWaitSeconds > 0) {
+                    btn.disabled = true;
+                    btn.textContent = `Tunggu ${lockWaitSeconds} detik...`;
+                    btn.className = 'w-full px-6 py-2.5 rounded-2xl bg-white/30 text-white/70 text-xs font-extrabold shadow-lg transition cursor-not-allowed';
+                } else if (reasonLen < 10) {
+                    btn.disabled = true;
+                    btn.textContent = `Ketik alasan (${reasonLen}/10 huruf)`;
+                    btn.className = 'w-full px-6 py-2.5 rounded-2xl bg-white/30 text-white/80 text-xs font-extrabold shadow-lg transition cursor-not-allowed';
+                } else {
+                    btn.disabled = false;
+                    btn.textContent = 'Saya Mengerti (Kembali ke Aplikasi)';
+                    btn.className = 'w-full px-6 py-2.5 rounded-2xl bg-white text-rose-700 text-xs font-extrabold shadow-lg hover:bg-rose-50 transition active:scale-95 cursor-pointer';
+                }
+            }
+
+            function startStrictLockdownTimer() {
+                if (lockStrictTimer) clearInterval(lockStrictTimer);
+                lockWaitSeconds = 10;
+                const reasonEl = document.getElementById('lock-reason-input');
+                if (reasonEl) reasonEl.value = '';
+                updateStrictDismissButton();
+                lockStrictTimer = setInterval(() => {
+                    lockWaitSeconds--;
+                    if (lockWaitSeconds <= 0) {
+                        lockWaitSeconds = 0;
+                        clearInterval(lockStrictTimer);
+                        lockStrictTimer = null;
+                    }
+                    updateStrictDismissButton();
+                }, 1000);
+            }
+
             // ========== STATE ==========
-            function createSampleState() {
+            function createEmptyState() {
                 return {
-                    settings: { monthlySalary: 4000000, dailyLimit: 30000, lockedApps: ['instagram', 'tiktok', 'youtube'], lockDuration: 'midnight' },
+                    settings: {
+                        userName: '',
+                        soundEnabled: true,
+                        monthlySalary: 0,
+                        dailyLimit: 30000,
+                        lockedApps: ['instagram', 'tiktok', 'youtube'],
+                        lockDuration: 'midnight'
+                    },
                     posList: JSON.parse(JSON.stringify(DEFAULT_POS)),
                     savingsGoals: JSON.parse(JSON.stringify(DEFAULT_GOALS)),
-                    recurringBills: JSON.parse(JSON.stringify(DEFAULT_BILLS)),
-                    transactions: [
-                        { id: 'tx-nov-1', type: 'income', item: 'Gaji November', amount: 4000000, category: 'Pemasukan', posId: null, date: '2026-11-01', time: '09:00', note: '' },
-                        { id: 'tx-nov-2', type: 'expense', item: 'Makan & harian Nov', amount: 1150000, category: 'Uang Makan', posId: 'pos-makan', date: '2026-11-15', time: '12:30', note: '' },
-                        { id: 'tx-nov-3', type: 'expense', item: 'Kirim orang tua', amount: 800000, category: 'Untuk Orang Tua', posId: 'pos-ortu', date: '2026-11-20', time: '18:00', note: '' },
-                        { id: 'tx-des-1', type: 'income', item: 'Gaji Desember + Bonus', amount: 4750000, category: 'Pemasukan', posId: null, date: '2026-12-01', time: '09:00', note: 'Ada bonus akhir tahun' },
-                        { id: 'tx-des-2', type: 'expense', item: 'Makan & liburan Des', amount: 1450000, category: 'Uang Makan', posId: 'pos-makan', date: '2026-12-22', time: '19:15', note: '' },
-                        { id: 'tx-des-3', type: 'expense', item: 'Kirim orang tua', amount: 800000, category: 'Untuk Orang Tua', posId: 'pos-ortu', date: '2026-12-25', time: '10:00', note: '' },
-                        { id: 'tx-jan-1', type: 'income', item: 'Gaji Januari', amount: 4000000, category: 'Pemasukan', posId: null, date: '2027-01-01', time: '08:00', note: '' }
-                    ],
+                    recurringBills: [],
+                    transactions: [],
                     messages: [
                         { id: 'm-init', sender: 'bot', text: 'Halo! 👋 Saya asisten FinLock. Ketik pengeluaranmu (misal: "Nasi padang 20rb"), setor tabungan ("Nabung umroh 500rb"), atau tanya dulu ("Mau beli kopi 25rb, aman gak?").', time: getTimeNowWIB() }
                     ]
                 };
             }
 
-            function createEmptyState() {
-                return {
-                    settings: { monthlySalary: 0, dailyLimit: 30000, lockedApps: ['instagram', 'tiktok', 'youtube'], lockDuration: 'midnight' },
-                    posList: JSON.parse(JSON.stringify(DEFAULT_POS)),
-                    savingsGoals: JSON.parse(JSON.stringify(DEFAULT_GOALS)).map(g => ({ ...g, saved: 0 })),
-                    recurringBills: [],
-                    transactions: [],
-                    messages: [
-                        { id: 'm-init', sender: 'bot', text: 'Data direset bersih! Mulai catat pemasukan & pengeluaran pertamamu hari ini.', time: getTimeNowWIB() }
-                    ]
-                };
-            }
-
-            let state = createSampleState();
+            let state = createEmptyState();
             let selectedPeriod = getCurrentYearMonth();
             let isAllTime = false;
             let categoryChartInstance = null;
@@ -682,12 +827,14 @@
                     if (raw) {
                         const parsed = JSON.parse(raw);
                         if (parsed && typeof parsed === 'object') {
-                            if (!parsed.settings) parsed.settings = { monthlySalary: 4000000, dailyLimit: 30000 };
+                            if (!parsed.settings) parsed.settings = { userName: '', soundEnabled: true, monthlySalary: 0, dailyLimit: 30000 };
+                            if (typeof parsed.settings.userName !== 'string') parsed.settings.userName = '';
+                            if (typeof parsed.settings.soundEnabled !== 'boolean') parsed.settings.soundEnabled = true;
                             if (!Array.isArray(parsed.settings.lockedApps)) parsed.settings.lockedApps = ['instagram', 'tiktok', 'youtube'];
                             if (!parsed.settings.lockDuration) parsed.settings.lockDuration = 'midnight';
                             if (!Array.isArray(parsed.posList)) parsed.posList = JSON.parse(JSON.stringify(DEFAULT_POS));
                             if (!Array.isArray(parsed.savingsGoals)) parsed.savingsGoals = JSON.parse(JSON.stringify(DEFAULT_GOALS));
-                            if (!Array.isArray(parsed.recurringBills)) parsed.recurringBills = JSON.parse(JSON.stringify(DEFAULT_BILLS));
+                            if (!Array.isArray(parsed.recurringBills)) parsed.recurringBills = [];
                             if (!Array.isArray(parsed.transactions)) parsed.transactions = [];
                             if (!Array.isArray(parsed.messages)) parsed.messages = [];
                             state = parsed;
@@ -698,6 +845,25 @@
 
             function saveState() {
                 try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+            }
+
+            function syncNativeLockdown(untilTs) {
+                try {
+                    const plugin = window.Capacitor?.Plugins?.FinLockBlocker;
+                    if (!plugin) return;
+                    const lockedIds = Array.isArray(state.settings.lockedApps) ? state.settings.lockedApps : [];
+                    const pkgs = AVAILABLE_LOCK_APPS.filter(a => lockedIds.includes(a.id)).map(a => a.pkg);
+                    plugin.setLockdown({ lockUntil: Number(untilTs) || 0, packages: pkgs });
+                } catch (e) {}
+            }
+
+            function clearNativeLockdown() {
+                try {
+                    const plugin = window.Capacitor?.Plugins?.FinLockBlocker;
+                    if (plugin && typeof plugin.clearLockdown === 'function') {
+                        plugin.clearLockdown();
+                    }
+                } catch (e) {}
             }
 
             // ========== DOMAIN HELPERS ==========
@@ -765,7 +931,8 @@
                 const p = getJakartaParts();
                 const h = parseInt(p.hour, 10);
                 const greet = h < 11 ? 'Selamat pagi' : h < 15 ? 'Selamat siang' : h < 18 ? 'Selamat sore' : 'Selamat malam';
-                document.getElementById('header-greeting').textContent = greet;
+                const uName = (state.settings.userName || '').trim();
+                document.getElementById('header-greeting').textContent = uName ? `${greet}, ${uName}` : greet;
                 document.getElementById('live-clock').textContent = `${p.hour}:${p.minute} WIB`;
                 const dObj = new Date(Number(p.year), Number(p.month) - 1, Number(p.day));
                 const dayNames = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
@@ -812,6 +979,7 @@
                     btn.classList.toggle('font-bold', active);
                     btn.classList.toggle('text-slate-400', !active);
                 });
+                playSound('tap');
                 if (tabName === 'chat') scrollChatToBottom();
             }
 
@@ -842,7 +1010,6 @@
                 document.getElementById('dash-income').textContent = formatRupiah(income);
                 document.getElementById('dash-expense').textContent = formatRupiah(expense);
 
-                // Evaluasi / Laporan Ringkas Bulanan
                 const netSaved = income - expense;
                 const saveRate = income > 0 ? Math.round((netSaved / income) * 100) : 0;
                 const expByCat = {};
@@ -871,7 +1038,6 @@
                     evalTipEl.textContent = income === 0 ? 'Catat pemasukan' : saveRate >= 20 ? 'Sangat sehat!' : saveRate >= 0 ? 'Cukup aman' : 'Defisit, rem dulu!';
                 }
 
-                // Disiplin Harian + Streak
                 const limit = Number(state.settings.dailyLimit) || 30000;
                 const todaySpent = getTodayDisciplineSpent();
                 const pct = Math.min(100, Math.round((todaySpent / limit) * 100));
@@ -891,7 +1057,6 @@
                 const limitPosNames = state.posList.filter(p => p.countInLimit !== false).map(p => p.name).join(', ');
                 document.getElementById('daily-limit-pos-note').textContent = limitPosNames ? `Mengawasi pos: ${limitPosNames}` : 'Belum ada pos yang dikenai limit.';
 
-                // Pengingat Tagihan Rutin
                 const billsWrap = document.getElementById('dash-bills-list');
                 const bills = state.recurringBills || [];
                 const activeYm = isAllTime ? getCurrentYearMonth() : selectedPeriod;
@@ -932,12 +1097,12 @@
                             time: getTimeNowWIB(),
                             note: 'Dibayar via tombol 1-klik'
                         });
+                        playSound('expense');
                         saveState();
                         renderAll();
                     }));
                 }
 
-                // Ringkasan Pos Gaji 2x2
                 document.getElementById('dash-pos-grid').innerHTML = state.posList.slice(0, 4).map(pos => {
                     const target = getPosTargetMonthly(pos);
                     const spent = getPosSpentInPeriod(pos.id);
@@ -954,7 +1119,6 @@
                     `;
                 }).join('');
 
-                // Ringkasan Target Tabungan
                 const goals = state.savingsGoals || [];
                 const totalSaved = goals.reduce((s, g) => s + Number(g.saved || 0), 0);
                 const totalTarget = goals.reduce((s, g) => s + Number(g.target || 0), 0);
@@ -1076,7 +1240,6 @@
                     });
                 }
 
-                // Trend Chart
                 const monthsSet = new Set(state.transactions.map(t => (t.date || '').slice(0, 7)).filter(Boolean));
                 monthsSet.add(getCurrentYearMonth());
                 const sortedMonths = Array.from(monthsSet).sort().slice(-6);
@@ -1129,7 +1292,7 @@
                                     </div>
                                 </div>
                                 <div class="flex items-center gap-1.5">
-                                    <button type="button" data-edit-pos="${pos.id}" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-500 hover:text-emerald-600 flex items-center justify-center text-[10px]"><i class="fa-solid fa-pen"></i></button>
+                                    <button type="button" data-edit-pos="${pos.id}" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-500 hover:text-blue-600 flex items-center justify-center text-[10px]"><i class="fa-solid fa-pen"></i></button>
                                     <button type="button" data-del-pos="${pos.id}" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-50 text-slate-500 hover:text-rose-600 flex items-center justify-center text-[10px]"><i class="fa-solid fa-trash"></i></button>
                                 </div>
                             </div>
@@ -1150,7 +1313,6 @@
                     saveState(); renderAll();
                 }));
 
-                // Target Tabungan
                 document.getElementById('goals-list-container').innerHTML = (state.savingsGoals || []).map(g => {
                     const pct = g.target > 0 ? Math.min(100, Math.round((g.saved / g.target) * 100)) : 0;
                     return `
@@ -1237,7 +1399,7 @@
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0">
                                 <span class="text-xs font-extrabold ${isInc ? 'text-emerald-600' : 'text-rose-600'}">${formatRupiah(isInc ? t.amount : -t.amount, true)}</span>
-                                <button type="button" data-edit-tx="${t.id}" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-400 hover:text-emerald-600 flex items-center justify-center text-[10px]"><i class="fa-solid fa-pen"></i></button>
+                                <button type="button" data-edit-tx="${t.id}" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-400 hover:text-blue-600 flex items-center justify-center text-[10px]"><i class="fa-solid fa-pen"></i></button>
                                 <button type="button" data-del-tx="${t.id}" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-50 text-slate-400 hover:text-rose-600 flex items-center justify-center text-[10px]"><i class="fa-solid fa-trash"></i></button>
                             </div>
                         </div>
@@ -1252,6 +1414,10 @@
             }
 
             function renderSettingsInputs() {
+                const nameEl = document.getElementById('setting-username');
+                if (nameEl) nameEl.value = state.settings.userName || '';
+                const soundEl = document.getElementById('setting-sound-enabled');
+                if (soundEl) soundEl.checked = state.settings.soundEnabled !== false;
                 document.getElementById('setting-salary').value = state.settings.monthlySalary || 0;
                 document.getElementById('setting-daily-limit').value = state.settings.dailyLimit || 30000;
                 const durSel = document.getElementById('setting-lock-duration');
@@ -1413,8 +1579,94 @@
                 setTimeout(() => document.getElementById('goals-list-container')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
             });
             document.getElementById('btn-goto-bills').addEventListener('click', () => switchTab('atur'));
-            document.getElementById('btn-dismiss-lockdown').addEventListener('click', () => document.getElementById('lockdown-overlay').classList.add('hidden'));
+            document.getElementById('btn-open-accessibility')?.addEventListener('click', () => {
+                try {
+                    const plugin = window.Capacitor?.Plugins?.FinLockBlocker;
+                    if (plugin) plugin.openAccessibilitySettings();
+                    else alert('Izin ini hanya aktif setelah di-install sebagai APK Android.');
+                } catch (e) {}
+            });
+            document.getElementById('lock-reason-input').addEventListener('input', updateStrictDismissButton);
+            document.getElementById('btn-dismiss-lockdown').addEventListener('click', () => {
+                const reasonEl = document.getElementById('lock-reason-input');
+                const reason = reasonEl ? reasonEl.value.trim() : '';
+                if (lockWaitSeconds > 0 || reason.length < 10) return;
+                const timeNow = getTimeNowWIB();
+                const uName = (state.settings.userName || '').trim();
+                state.messages.push({ id: 'm-lock-' + Date.now(), sender: 'user', text: `Alasan limit jebol: "${reason}"`, time: timeNow });
+                state.messages.push({ id: 'b-lock-' + (Date.now() + 1), sender: 'bot', text: `Oke${uName ? ', ' + uName : ''}, alasanmu sudah dicatat sebagai evaluasi. Besok kita rem lagi ya! 💪`, time: timeNow });
+                saveState();
+                renderChat();
+                document.getElementById('lockdown-overlay').classList.add('hidden');
+            });
 
+            // Strict Emergency Unlock (Minimal 20 huruf + Tahan tombol 5 detik penuh)
+            (function setupEmergencyHold() {
+                const emgBtn = document.getElementById('btn-emergency-unlock');
+                const holdBar = document.getElementById('emergency-hold-bar');
+                const holdLabel = document.getElementById('emergency-hold-label');
+                if (!emgBtn) return;
+
+                let holdTimer = null;
+                let holdMs = 0;
+                const HOLD_TARGET_MS = 5000;
+
+                function resetHold(msg) {
+                    if (holdTimer) { clearInterval(holdTimer); holdTimer = null; }
+                    holdMs = 0;
+                    if (holdBar) holdBar.style.width = '0%';
+                    if (holdLabel) holdLabel.innerHTML = msg || '<i class="fa-solid fa-triangle-exclamation mr-1"></i> Tahan 5 Detik: Batalkan Darurat';
+                }
+
+                function startHold(e) {
+                    e.preventDefault();
+                    const reasonEl = document.getElementById('lock-reason-input');
+                    const reason = reasonEl ? reasonEl.value.trim() : '';
+                    if (reason.length < 20) {
+                        reasonEl?.focus();
+                        resetHold(`<i class="fa-solid fa-pen mr-1"></i> Tulis alasan darurat (${reason.length}/20 huruf)`);
+                        setTimeout(() => resetHold(), 1800);
+                        return;
+                    }
+                    if (holdTimer) return;
+                    holdTimer = setInterval(() => {
+                        holdMs += 100;
+                        const pct = Math.min(100, Math.round((holdMs / HOLD_TARGET_MS) * 100));
+                        const sisa = Math.max(0, Math.ceil((HOLD_TARGET_MS - holdMs) / 1000));
+                        if (holdBar) holdBar.style.width = `${pct}%`;
+                        if (holdLabel) holdLabel.textContent = `Tahan terus... ${sisa} detik lagi`;
+
+                        if (holdMs >= HOLD_TARGET_MS) {
+                            resetHold();
+                            if (lockStrictTimer) { clearInterval(lockStrictTimer); lockStrictTimer = null; }
+                            lockdownUntilTs = null;
+                            clearNativeLockdown();
+                            const timeNow = getTimeNowWIB();
+                            const uName = (state.settings.userName || '').trim();
+                            state.messages.push({ id: 'm-emg-' + Date.now(), sender: 'user', text: `🚨 Buka Darurat Lockdown: "${reason}"`, time: timeNow });
+                            state.messages.push({ id: 'b-emg-' + (Date.now() + 1), sender: 'bot', text: `Lockdown dibatalkan karena keadaan darurat${uName ? ', ' + uName : ''}. Semoga semuanya aman & terkendali!`, time: timeNow });
+                            playSound('save');
+                            saveState();
+                            renderChat();
+                            document.getElementById('lockdown-overlay').classList.add('hidden');
+
+                            // Tampilkan pop-up peringatan khusus
+                            const warnText = document.getElementById('emergency-warning-text');
+                            if (warnText) {
+                                warnText.textContent = `Lockdown dibatalkan, tapi awas jangan diulangi lagi yaa${uName ? ', ' + uName : ''}! 😤⚠️🙏`;
+                            }
+                            document.getElementById('modal-emergency-warning')?.classList.remove('hidden');
+                        }
+                    }, 100);
+                }
+
+                emgBtn.addEventListener('mousedown', startHold);
+                emgBtn.addEventListener('touchstart', startHold, { passive: false });
+                emgBtn.addEventListener('mouseup', () => resetHold());
+                emgBtn.addEventListener('mouseleave', () => resetHold());
+                emgBtn.addEventListener('touchend', () => resetHold());
+                emgBtn.addEventListener('touchcancel', () => resetHold());
+            })();
             document.getElementById('btn-prev-period').addEventListener('click', () => {
                 isAllTime = false;
                 const [y, m] = selectedPeriod.split('-').map(Number);
@@ -1431,7 +1683,6 @@
             });
             document.getElementById('btn-all-time').addEventListener('click', () => { isAllTime = !isAllTime; renderAll(); });
 
-            // Chat
             const chatDateInput = document.getElementById('chat-date-input');
             chatDateInput.value = getTodayISO();
             chatDateInput.addEventListener('change', () => {
@@ -1446,9 +1697,11 @@
 
                 const parsed = parseChatInput(text);
                 const isQuestion = /\b(aman|boleh|cukup|gimana|kira-kira|bisa gak|aman gak)\b|\?/i.test(text);
+                const uName = (state.settings.userName || '').trim();
+                const callName = uName ? `, ${uName}` : '';
 
                 if (!parsed) {
-                    state.messages.push({ id: 'b-' + (Date.now() + 1), sender: 'bot', text: 'Maaf, nominalnya belum terbaca. Coba ketik seperti: "Nasi padang 20rb", "Mau beli kopi 25rb aman gak?", atau "Gaji 4jt".', time: timeNow });
+                    state.messages.push({ id: 'b-' + (Date.now() + 1), sender: 'bot', text: `Maaf${callName}, nominalnya belum terbaca. Coba ketik seperti: "Nasi padang 20rb", "Mau beli kopi 25rb aman gak?", atau "Gaji 4jt".`, time: timeNow });
                 } else if (isQuestion && parsed.type === 'expense') {
                     const limit = Number(state.settings.dailyLimit) || 30000;
                     const todaySpent = getTodayDisciplineSpent();
@@ -1456,8 +1709,8 @@
                     const posObj = findPosById(parsed.posId);
                     const posRem = posObj ? (getPosTargetMonthly(posObj) - getPosSpentInPeriod(posObj.id)) : 0;
                     const advice = projected > limit
-                        ? `⚠️ JANGAN DULU! Kalau beli ${parsed.item} (${formatRupiah(parsed.amount)}), pengeluaran hari ini jadi ${formatRupiah(projected)} dan MELEWATI limit ${formatRupiah(limit)} (Lockdown aktif!).`
-                        : `✅ AMAN. Sisa limit harian setelah beli ${parsed.item}: ${formatRupiah(limit - projected)}.${posObj ? ` Sisa pos ${posObj.name}: ${formatRupiah(posRem - parsed.amount)}.` : ''}`;
+                        ? `⚠️ JANGAN DULU${callName}! Kalau beli ${parsed.item} (${formatRupiah(parsed.amount)}), pengeluaran hari ini jadi ${formatRupiah(projected)} dan MELEWATI limit ${formatRupiah(limit)} (Lockdown aktif!).`
+                        : `✅ AMAN${callName}. Sisa limit harian setelah beli ${parsed.item}: ${formatRupiah(limit - projected)}.${posObj ? ` Sisa pos ${posObj.name}: ${formatRupiah(posRem - parsed.amount)}.` : ''}`;
                     state.messages.push({ id: 'b-' + (Date.now() + 1), sender: 'bot', text: advice, time: timeNow });
                 } else {
                     state.transactions.push({ id: 'tx-' + Date.now(), type: parsed.type, item: parsed.item, amount: parsed.amount, category: parsed.category, posId: parsed.posId, date: txDate, time: timeNow, note: '' });
@@ -1466,8 +1719,8 @@
                         if (g) g.saved = Number(g.saved || 0) + parsed.amount;
                     }
                     let reply = parsed.type === 'income'
-                        ? `Sip! Pemasukan "${parsed.item}" sebesar ${formatRupiah(parsed.amount)} tercatat!`
-                        : `Tercatat: "${parsed.item}" ${formatRupiah(parsed.amount)} masuk ke pos ${parsed.category}.`;
+                        ? `Sip${callName}! Pemasukan "${parsed.item}" sebesar ${formatRupiah(parsed.amount)} tercatat!`
+                        : `Tercatat${callName}: "${parsed.item}" ${formatRupiah(parsed.amount)} masuk ke pos ${parsed.category}.`;
                     if (parsed.goalId) {
                         const g = findGoalById(parsed.goalId);
                         if (g) reply += ` Saldo target ${g.icon} ${g.name} bertambah menjadi ${formatRupiah(g.saved)}!`;
@@ -1480,10 +1733,25 @@
                             : ` Sisa limit hari ini: ${formatRupiah(limit - spentToday)}.`;
                         if (spentToday > limit) {
                             const dur = state.settings.lockDuration || 'midnight';
-                            lockdownUntilTs = dur === 'midnight' ? null : Date.now() + (Number(dur) * 3600 * 1000);
+                            if (dur === 'midnight') {
+                                const endOfDay = new Date();
+                                endOfDay.setHours(23, 59, 59, 999);
+                                lockdownUntilTs = endOfDay.getTime();
+                            } else {
+                                lockdownUntilTs = Date.now() + (Number(dur) * 3600 * 1000);
+                            }
+                            syncNativeLockdown(lockdownUntilTs);
                             renderLockdownOverlay();
+                            startStrictLockdownTimer();
+                            playSound('alert');
                             setTimeout(() => document.getElementById('lockdown-overlay').classList.remove('hidden'), 500);
+                        } else {
+                            playSound('expense');
                         }
+                    } else if (parsed.type === 'income') {
+                        playSound('income');
+                    } else {
+                        playSound('expense');
                     }
                     state.messages.push({ id: 'b-' + (Date.now() + 1), sender: 'bot', text: reply, time: timeNow });
                 }
@@ -1498,12 +1766,10 @@
             });
             document.querySelectorAll('.chip-btn').forEach(btn => btn.addEventListener('click', () => handleChatSubmit(btn.getAttribute('data-chip'))));
 
-            // History Filters
             document.getElementById('history-search').addEventListener('input', renderHistory);
             document.getElementById('history-type-filter').addEventListener('change', renderHistory);
             document.getElementById('history-pos-filter').addEventListener('change', renderHistory);
 
-            // Settings
             document.getElementById('btn-calc-limit').addEventListener('click', () => {
                 const basis = getActiveIncomeBasis().amount;
                 const makanPos = state.posList.find(p => p.id === 'pos-makan');
@@ -1511,16 +1777,20 @@
                 document.getElementById('setting-daily-limit').value = Math.max(10000, Math.round(pool / 30 / 1000) * 1000);
             });
             document.getElementById('btn-save-settings').addEventListener('click', () => {
+                const nameInput = document.getElementById('setting-username');
+                if (nameInput) state.settings.userName = nameInput.value.trim();
+                const soundInput = document.getElementById('setting-sound-enabled');
+                if (soundInput) state.settings.soundEnabled = soundInput.checked;
                 state.settings.monthlySalary = Math.max(0, Number(document.getElementById('setting-salary').value) || 0);
                 state.settings.dailyLimit = Math.max(1000, Number(document.getElementById('setting-daily-limit').value) || 30000);
                 state.settings.lockDuration = document.getElementById('setting-lock-duration')?.value || 'midnight';
                 state.settings.lockedApps = Array.from(document.querySelectorAll('.lock-app-checkbox:checked')).map(c => c.value);
                 const checkedIds = Array.from(document.querySelectorAll('.limit-pos-checkbox:checked')).map(c => c.value);
                 state.posList.forEach(p => { p.countInLimit = checkedIds.includes(p.id); });
-                saveState(); renderAll();
+                playSound('save');
+                saveState(); updateLiveClock(); renderAll();
             });
 
-            // Backup & Reset
             document.getElementById('btn-export-json').addEventListener('click', () => {
                 const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
                 const a = document.createElement('a');
@@ -1536,8 +1806,9 @@
                 const saveRate = totalIncome > 0 ? Math.round((netSaved / totalIncome) * 100) : 0;
 
                 const lines = [];
-                // 1. Header & Ringkasan Utama
                 lines.push(['LAPORAN KEUANGAN FINLOCK'].map(escapeCsv).join(','));
+                const uName = (state.settings.userName || '').trim();
+                if (uName) lines.push(['Nama Pengguna', uName].map(escapeCsv).join(','));
                 lines.push(['Tanggal Export', getTodayISO()].map(escapeCsv).join(','));
                 lines.push(['Waktu Export (WIB)', getTimeNowWIB()].map(escapeCsv).join(','));
                 lines.push(['Limit Harian', state.settings.dailyLimit || 30000].map(escapeCsv).join(','));
@@ -1550,7 +1821,6 @@
                 lines.push(['Rasio Sisa / Tabungan (%)', `${saveRate}%`].map(escapeCsv).join(','));
                 lines.push('');
 
-                // 2. Ringkasan Pos Gaji
                 lines.push(['DAFTAR POS GAJI', 'MODE ALOKASI', 'TARGET / BULAN (Rp)', 'KENA LIMIT HARIAN'].map(escapeCsv).join(','));
                 state.posList.forEach(p => {
                     const mode = (p.amount && p.amount > 0) ? 'Nominal Tetap' : `${p.percent}%`;
@@ -1558,7 +1828,6 @@
                 });
                 lines.push('');
 
-                // 3. Ringkasan Target Tabungan (Impian)
                 lines.push(['TARGET TABUNGAN (IMPIAN)', 'TERKUMPUL (Rp)', 'TARGET (Rp)', 'PROGRES (%)'].map(escapeCsv).join(','));
                 (state.savingsGoals || []).forEach(g => {
                     const pct = g.target > 0 ? Math.min(100, Math.round((g.saved / g.target) * 100)) : 0;
@@ -1566,7 +1835,6 @@
                 });
                 lines.push('');
 
-                // 4. Tabel Riwayat Transaksi Lengkap (Urut Terbaru)
                 lines.push(['RIWAYAT TRANSAKSI LENGKAP'].map(escapeCsv).join(','));
                 lines.push(['No', 'Tanggal', 'Jam', 'Tipe', 'Item / Deskripsi', 'Nominal (Rp)', 'Pos / Kategori', 'Kena Limit Harian', 'Catatan'].map(escapeCsv).join(','));
                 const sortedTx = state.transactions.slice().sort((a, b) => (b.date + (b.time || '')).localeCompare(a.date + (a.time || '')));
@@ -1586,7 +1854,6 @@
                     ].map(escapeCsv).join(','));
                 });
 
-                // Tambahkan BOM UTF-8 agar rapi saat dibuka di Microsoft Excel
                 const csvContent = '\uFEFF' + lines.join('\r\n');
                 const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
                 const a = document.createElement('a');
@@ -1612,7 +1879,6 @@
                 state = createEmptyState(); saveState(); renderAll();
             });
 
-            // Modal Pos
             document.getElementById('btn-open-add-pos').addEventListener('click', () => openPosModal(null));
             document.getElementById('btn-cancel-pos').addEventListener('click', () => document.getElementById('modal-pos').classList.add('hidden'));
             document.getElementById('btn-mode-percent').addEventListener('click', () => setPosModalMode('percent'));
@@ -1637,7 +1903,6 @@
                 saveState(); renderAll();
             });
 
-            // Modal Goal
             document.getElementById('btn-open-add-goal').addEventListener('click', () => openGoalModal(null));
             document.getElementById('btn-cancel-goal').addEventListener('click', () => document.getElementById('modal-goal').classList.add('hidden'));
             document.getElementById('btn-save-goal').addEventListener('click', () => {
@@ -1657,7 +1922,6 @@
                 saveState(); renderAll();
             });
 
-            // Modal Edit Tx
             document.getElementById('btn-cancel-edit-tx').addEventListener('click', () => document.getElementById('modal-edit-tx').classList.add('hidden'));
             document.getElementById('btn-save-edit-tx').addEventListener('click', () => {
                 const tx = state.transactions.find(t => t.id === editingTxId);
@@ -1676,11 +1940,14 @@
                 saveState(); renderAll();
             });
 
-            // Modal Bill
             document.getElementById('btn-open-add-bill').addEventListener('click', () => openBillModal(null));
             document.getElementById('btn-cancel-bill').addEventListener('click', () => {
                 editingBillId = null;
                 document.getElementById('modal-bill').classList.add('hidden');
+            });
+            document.getElementById('btn-close-emergency-warning')?.addEventListener('click', () => {
+                playSound('tap');
+                document.getElementById('modal-emergency-warning')?.classList.add('hidden');
             });
             document.getElementById('btn-save-bill').addEventListener('click', () => {
                 const name = document.getElementById('bill-name-input').value.trim();
@@ -1706,6 +1973,16 @@
             updateLiveClock();
             setInterval(updateLiveClock, 1000);
             renderAll();
+
+            window.addEventListener('load', () => {
+                const splash = document.getElementById('finlock-splash');
+                if (splash) {
+                    setTimeout(() => {
+                        splash.style.opacity = '0';
+                        setTimeout(() => splash.remove(), 500);
+                    }, 800);
+                }
+            });
         })();
     </script>
 </body>
